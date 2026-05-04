@@ -1,0 +1,47 @@
+@model List<TodoApp.Models.TodoItem>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Todo App</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; background: #f5f5f5; }
+        h1 { color: #333; }
+        form { display: flex; gap: 8px; margin-bottom: 24px; }
+        input[type=text] { flex: 1; padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; }
+        button { padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        .btn-add { background: #3b82f6; color: white; }
+        .btn-done { background: #22c55e; color: white; }
+        .btn-del { background: #ef4444; color: white; }
+        ul { list-style: none; padding: 0; }
+        li { background: white; padding: 12px 16px; margin-bottom: 8px; border-radius: 8px; display: flex; align-items: center; gap: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+        .title { flex: 1; }
+        .done { text-decoration: line-through; color: #aaa; }
+    </style>
+</head>
+<body>
+    <h1>📝 Todo App</h1>
+
+    <form asp-action="Create" method="post">
+        <input type="text" name="title" placeholder="Add a task..." required />
+        <button type="submit" class="btn-add">Add</button>
+    </form>
+
+    <ul>
+        @foreach (var todo in Model)
+        {
+            <li>
+                <span class="title @(todo.IsCompleted ? "done" : "")">@todo.Title</span>
+                <form asp-action="Toggle" method="post" style="margin:0">
+                    <input type="hidden" name="id" value="@todo.Id" />
+                    <button type="submit" class="btn-done">✓</button>
+                </form>
+                <form asp-action="Delete" method="post" style="margin:0">
+                    <input type="hidden" name="id" value="@todo.Id" />
+                    <button type="submit" class="btn-del">✕</button>
+                </form>
+            </li>
+        }
+    </ul>
+</body>
+</html>
